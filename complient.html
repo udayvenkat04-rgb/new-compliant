@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e88e5, #0d47a1);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 15px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a i {
+            margin-right: 8px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: #1e88e5;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .hero p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1e88e5;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(30, 136, 229, 0.2);
+        }
+        
+        .btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(21, 101, 192, 0.25);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            background: #f1f1f1;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tab i {
+            margin-right: 8px;
+        }
+        
+        .tab.active {
+            background: #1e88e5;
+            color: white;
+        }
+        
+        .tab:hover:not(.active) {
+            background: #e0e0e0;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #444;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #1e88e5;
+            box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .complaint-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .complaint-item {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .complaint-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .complaint-item:last-child {
+            border-bottom: none;
+        }
+        
+        .complaint-info h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .complaint-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .status {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .status i {
+            margin-right: 5px;
+        }
+        
+        .status-pending {
+            background: #fff0c2;
+            color: #e6b400;
+        }
+        
+        .status-in-progress {
+            background: #c2e7ff;
+            color: #0066cc;
+        }
+        
+        .status-resolved {
+            background: #c8f7c5;
+            color: #0b961b;
+        }
+        
+        .status-rejected {
+            background: #ffd1d1;
+            color: #e60000;
+        }
+        
+        .search-box {
+            margin: 25px 0;
+            display: flex;
+            max-width: 600px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #1565c0;
+        }
+        
+        footer {
+            background: #263238;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            padding: 0 20px;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: #1e88e5;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a:hover {
+            color: #1e88e5;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #37474f;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .login-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #1e88e5;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                margin-bottom: 30px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 15px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav.show {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 25px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                margin-bottom: 5px;
+                border-radius: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-headset"></i>
+                <span>Complaint Management Portal</span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-target="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-target="submit"><i class="fas fa-plus-circle"></i> Submit Complaint</a></li>
+                    <li><a href="#" class="nav-link" data-target="track"><i class="fas fa-search"></i> Track Status</a></li>
+                    <li><a href="#" class="nav-link" data-target="contact"><i class="fas fa-phone-alt"></i> Contact</a></li>
+                    <li><a href="#" class="nav-link" data-target="login"><i class="fas fa-user"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero">
+                <h1>Customer Complaint Management System</h1>
+                <p>Submit your complaints and track their status in real-time. Our team is dedicated to resolving your issues quickly and efficiently.</p>
+                <a href="#" class="btn nav-link" data-target="submit"><i class="fas fa-plus-circle"></i> Submit a Complaint</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">1,254</div>
+                    <div class="stat-label">Complaints Resolved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Average Response Time</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('submit')">
+                    <i class="fas fa-plus-circle"></i> Submit Complaint
+                </div>
+                <div class="tab" onclick="switchTab('track')">
+                    <i class="fas fa-search"></i> Track Status
+                </div>
+                <div class="tab" onclick="switchTab('faq')">
+                    <i class="fas fa-question-circle"></i> FAQ
+                </div>
+            </div>
+
+            <div id="submit-tab" class="tab-content active">
+                <div class="hero">
+                    <h2>Submit a New Complaint</h2>
+                    <form id="complaint-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Complaint Category</label>
+                            <select id="category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="billing">Billing Issue</option>
+                                <option value="service">Service Quality</option>
+                                <option value="technical">Technical Problem</option>
+                                <option value="delivery">Delivery Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Complaint Description</label>
+                            <textarea id="description" class="form-control" rows="5" required placeholder="Please describe your issue in detail"></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Complaint</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="track-tab" class="tab-content">
+                <div class="hero">
+                    <h2>Track Your Complaint Status</h2>
+                    <div class="search-box">
+                        <input type="text" id="tracking-id" placeholder="Enter your complaint ID (e.g. COMP12345)">
+                        <button onclick="trackComplaint()"><i class="fas fa-search"></i> Track</button>
+                    </div>
+                    
+                    <div id="tracking-result">
+                        <div class="complaint-item">
+                            <div class="complaint-info">
+                                <h3>Complaint #COMP12345</h3>
+                                <p>Billing Issue - Incorrect charges on my last invoice</p>
+                                <p>Submitted on: 2023-07-15 | Last updated: 2023-07-18</p>
+                            </div>
+                            <div class="status status-in-progress">
+                                <i class="fas fa-spinner"></i> In Progress
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Your Recent Complaints</h2>
+                <div class="complaint-list">
+                    <div class="complaint-item">
+                        <div class="complaint-info">
+                            <h3>Complaint #COMP12345</h3>
+                            <p>Billing Issue - Incorrect charges on my last invoice</p>
+                            <p>Submitted on: 2023-07-15</p>
+                        </div>
+                        <div class="status status-in-progress">
+                            <i class="fas fa-spinner"></i> In Progress
+                        </div>
+                    </div>
+                    <div class="complaint-item">
+                        <div class="complaint-info">
+                            <h3>Complaint #COMP12344</h3>
+                            <p>Technical Problem - Unable to access online portal</p>
+                            <p>Submitted on: 2023-07-10</p>
+                        </div>
+                        <div class="status status-resolved">
+                            <i class="fas fa-check-circle"></i> Resolved
+                        </div>
+                    </div>
+                    <div class="complaint-item">
+                        <div class="complaint-info">
+                            <h3>Complaint #COMP12340</h3>
+                            <p>Service Quality - Poor customer service experience</p>
+                            <p>Submitted on: 2023-07-05</p>
+                        </div>
+                        <div class="status status-pending">
+                            <i class="fas fa-clock"></i> Pending
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="faq-tab" class="tab-content">
+                <div class="hero">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="form-group">
+                        <h3>How long does it take to resolve a complaint?</h3>
+                        <p>Most complaints are resolved within 3-5 business days. Complex issues may take longer.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3>How can I track my complaint status?</h3>
+                        <p>You can track your complaint using the unique ID provided when you submitted your complaint.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3>What information do I need to provide?</h3>
+                        <p>Please provide as much detail as possible, including relevant dates, transaction IDs, and descriptions of the issue.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3>Can I update my complaint after submission?</h3>
+                        <p>Yes, you can contact our support team to add information to your existing complaint.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit Complaint Section -->
+        <section id="submit" class="content-section">
+            <div class="hero">
+                <h2>Submit a Complaint</h2>
+                <p>Use the form below to submit a new complaint. Our team will review it and get back to you as soon as possible.</p>
+                
+                <form id="complaint-form-2">
+                    <div class="form-group">
+                        <label for="name2">Your Name</label>
+                        <input type="text" id="name2" class="form-control" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email2">Email Address</label>
+                        <input type="email" id="email2" class="form-control" required placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone2">Phone Number</label>
+                        <input type="tel" id="phone2" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="category2">Complaint Category</label>
+                        <select id="category2" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="billing">Billing Issue</option>
+                            <option value="service">Service Quality</option>
+                            <option value="technical">Technical Problem</option>
+                            <option value="delivery">Delivery Issue</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description2">Complaint Description</label>
+                        <textarea id="description2" class="form-control" rows="5" required placeholder="Please describe your issue in detail"></textarea>
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Complaint</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Track Status Section -->
+        <section id="track" class="content-section">
+            <div class="hero">
+                <h2>Track Complaint Status</h2>
+                <p>Enter your complaint ID below to check the current status of your complaint.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="tracking-id-2" placeholder="Enter your complaint ID (e.g. COMP12345)">
+                    <button onclick="trackComplaint()"><i class="fas fa-search"></i> Track</button>
+                </div>
+                
+                <div id="tracking-result-2">
+                    <div class="complaint-item">
+                        <div class="complaint-info">
+                            <h3>Complaint #COMP12345</h3>
+                            <p>Billing Issue - Incorrect charges on my last invoice</p>
+                            <p>Submitted on: 2023-07-15 | Last updated: 2023-07-18</p>
+                        </div>
+                        <div class="status status-in-progress">
+                            <i class="fas fa-spinner"></i> In Progress
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Your Recent Complaints</h2>
+            <div class="complaint-list">
+                <div class="complaint-item">
+                    <div class="complaint-info">
+                        <h3>Complaint #COMP12345</h3>
+                        <p>Billing Issue - Incorrect charges on my last invoice</p>
+                        <p>Submitted on: 2023-07-15</p>
+                    </div>
+                    <div class="status status-in-progress">
+                        <i class="fas fa-spinner"></i> In Progress
+                    </div>
+                </div>
+                <div class="complaint-item">
+                    <div class="complaint-info">
+                        <h3>Complaint #COMP12344</h3>
+                        <p>Technical Problem - Unable to access online portal</p>
+                        <p>Submitted on: 2023-07-10</p>
+                    </div>
+                    <div class="status status-resolved">
+                        <i class="fas fa-check-circle"></i> Resolved
+                    </div>
+                </div>
+                <div class="complaint-item">
+                    <div class="complaint-info">
+                        <h3>Complaint #COMP12340</h3>
+                        <p>Service Quality - Poor customer service experience</p>
+                        <p>Submitted on: 2023-07-05</p>
+                    </div>
+                    <div class="status status-pending">
+                        <i class="fas fa-clock"></i> Pending
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="hero">
+                <h2>Contact Us</h2>
+                <p>Have questions or need assistance? Reach out to our support team using the information below.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Us</h3>
+                        <p>+1 (800) 123-4567</p>
+                        <p>Mon-Fri: 8am-6pm EST</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p>support@complaintportal.com</p>
+                        <p>Response within 24 hours</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>1234 Main Street</p>
+                        <p>New York, NY 10001</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px;">Send us a Message</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="content-section">
+            <div class="hero">
+                <h2>Login to Your Account</h2>
+                <p>Access your account to manage your complaints and view your complaint history.</p>
+                
+                <div class="login-form">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    </form>
+                    
+                    <p style="text-align: center; margin-top: 20px;">
+                        <a href="#" style="color: #1e88e5;">Forgot your password?</a>
+                    </p>
+                    <p style="text-align: center; margin-top: 10px;">
+                        Don't have an account? <a href="#" style="color: #1e88e5;">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are committed to providing the best customer service and resolving your complaints in a timely manner.</p>
+                    <p>Our team of dedicated professionals works 24/7 to ensure customer satisfaction.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@complaintportal.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 1234 Main Street, New York, NY 10001</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#" class="nav-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="nav-link" data-target="submit"><i class="fas fa-plus-circle"></i> Submit Complaint</a>
+                    <a href="#" class="nav-link" data-target="track"><i class="fas fa-search"></i> Track Status</a>
+                    <a href="#" class="nav-link" data-target="contact"><i class="fas fa-phone-alt"></i> Contact</a>
+                    <a href="#" class="nav-link" data-target="login"><i class="fas fa-user"></i> Login</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Complaint Management Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide all content sections except home
+            document.querySelectorAll('.content-section').forEach(section => {
+                if (section.id !== 'home') {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Add click event listeners to all navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target section from data attribute
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Hide all content sections
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    // Show the target section
+                    document.getElementById(targetId).style.display = 'block';
+                    
+                    // Update active navigation link
+                    document.querySelectorAll('.nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                    
+                    // Close mobile menu if open
+                    document.getElementById('main-nav').classList.remove('show');
+                });
+            });
+        });
+        
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Activate the clicked tab
+            event.currentTarget.classList.add('active');
+        }
+        
+        function trackComplaint() {
+            const trackingId = document.getElementById('tracking-id').value || 
+                              document.getElementById('tracking-id-2').value;
+            if (!trackingId) {
+                alert('Please enter a complaint ID');
+                return;
+            }
+            
+            // In a real application, this would fetch data from a server
+            // For demo purposes, we'll just show a message
+            alert('Tracking complaint: ' + trackingId + '\nIn a real application, this would fetch data from the server.');
+        }
+        
+        // Handle form submission
+        document.getElementById('complaint-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleComplaintSubmit('complaint-form');
+        });
+        
+        document.getElementById('complaint-form-2').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleComplaintSubmit('complaint-form-2');
+        });
+        
+        function handleComplaintSubmit(formId) {
+            // Get form values
+            const name = document.querySelector(`#${formId} input[type="text"]`).value;
+            const email = document.querySelector(`#${formId} input[type="email"]`).value;
+            const category = document.querySelector(`#${formId} select`).value;
+            const description = document.querySelector(`#${formId} textarea`).value;
+            
+            // Generate a random complaint ID
+            const complaintId = 'COMP' + Math.floor(10000 + Math.random() * 90000);
+            
+            // In a real application, this would send data to a server
+            // For demo purposes, we'll just show a message
+            alert(`Thank you, ${name}! Your complaint has been submitted.\nComplaint ID: ${complaintId}\nWe will contact you at ${email} regarding your ${category} issue.`);
+            
+            // Reset the form
+            document.getElementById(formId).reset();
+        }
+        
+        // Handle contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            
+            // Show success message
+            alert(`Thank you, ${name}! Your message has been sent.\nWe will respond to you at ${email} within 24 hours.`);
+            
+            // Reset the form
+            this.reset();
+        });
+        
+        // Handle login form submission
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const email = document.getElementById('login-email').value;
+            
+            // Show success message
+            alert(`Login successful! Welcome back, ${email}.`);
+            
+            // Reset the form
+            this.reset();
+        });
+        
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
